@@ -1,6 +1,8 @@
 #include "player.h"
 #include "raylib.h"
 
+Texture2D playerText;
+
 void InitPlayer(Player *player, const road lane[], float startY) {
 
     player->currentLane = 1;
@@ -15,12 +17,15 @@ void InitPlayer(Player *player, const road lane[], float startY) {
     player->bounds.y = startY;
 
     player->speed = 250.0f;
-    player->color = BLUE;
+
+    playerText = LoadTexture("resources/car1.png");
 }
 
 void UpdatePlayer(Player *player, const road lane[]) {
 
-   if (IsKeyPressed(KEY_LEFT) && player->currentLane > 0)
+    float dt = GetFrameTime();
+
+   if ((IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A))  && player->currentLane > 0)
 {
     player->currentLane--;
     player->bounds.x = lane[player->currentLane].bounds.x
@@ -28,7 +33,7 @@ void UpdatePlayer(Player *player, const road lane[]) {
                      - player->bounds.width) / 2;
 }
 
-if (IsKeyPressed(KEY_RIGHT) && player->currentLane < LANE_COUNT - 1)
+if ((IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D)) && player->currentLane < LANE_COUNT - 1)
 {
     player->currentLane++;
 
@@ -36,9 +41,11 @@ if (IsKeyPressed(KEY_RIGHT) && player->currentLane < LANE_COUNT - 1)
                      + (lane[player->currentLane].bounds.width
                      - player->bounds.width) / 2;
 }
+if (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W)) player->bounds.y -= player->speed*dt;
+if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S)) player->bounds.y += player->speed*dt;
 }
 
 
 void DrawPlayer(Player player) {
-    DrawRectangleRec(player.bounds, player.color);
+    DrawTexture(playerText,player.bounds.x,player.bounds.y, WHITE);
 }

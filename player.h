@@ -12,6 +12,8 @@ typedef struct {
     Color color;
 } Player;
 
+extern Texture2D playerText;
+
 void InitPlayer(Player *player, const road lane[], float startY);
 void UpdatePlayer(Player *player, const road lane[]);
 void DrawPlayer(Player player);

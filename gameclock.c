@@ -1,6 +1,6 @@
 #include "gameclock.h"
 
-extern float gameTime = 15.0f;
+float gameTime = 15.0f;
 
 void InitClock(void)
 {

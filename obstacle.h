@@ -11,7 +11,12 @@ typedef struct {
     Rectangle bounds;
     float speed;
     Color color;
+    int vehicletype;
 } Obstacle;
+
+extern Texture2D obsText[7];
+
+
 
 void InitObstacle(Obstacle obs[], const road lanes[]);
 void UpdateObstacle(Obstacle obs[], const road lanes[]);

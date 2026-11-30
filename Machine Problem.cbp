@@ -5,6 +5,7 @@
 		<Option title="Machine Problem" />
 		<Option pch_mode="2" />
 		<Option compiler="gcc" />
+		<Option virtualFolders="resources/" />
 		<Build>
 			<Target title="Debug">
 				<Option output="bin/Debug/Machine Problem" prefix_auto="1" extension_auto="1" />
@@ -31,10 +32,24 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="1795782464967.png" />
+		<Unit filename="1795782471081.png" />
+		<Unit filename="1795782476745.png" />
+		<Unit filename="1795782482066.png" />
+		<Unit filename="1795782486768.png" />
+		<Unit filename="1795782491227.png" />
+		<Unit filename="1795782730089.png" />
+		<Unit filename="blue car.png" />
 		<Unit filename="game.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="game.h">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="gameclock.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="gameclock.h">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="gamescreen.c">
@@ -47,7 +62,6 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="lane.h" />
-		<Unit filename="lane.h.gch" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -68,6 +82,9 @@
 		<Unit filename="raylib/include/raylib.h" />
 		<Unit filename="raylib/include/raymath.h" />
 		<Unit filename="raylib/include/rlgl.h" />
+		<Unit filename="textures.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

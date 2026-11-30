@@ -14,6 +14,8 @@ void InitGame(road lanes[], Player *player, Obstacle obs[])
 
 void UpdateGame(road lanes[], Player *player, Obstacle obs[])
 {
+    UpdateEnvironment();
+
     UpdatePlayer(player, lanes);
 
     UpdateClock();
@@ -27,11 +29,14 @@ void DrawGame(road lanes[], Player player, Obstacle obs[])
 
     DrawLane(lanes);
 
+    DrawEnvironment();
+
     DrawClock();
 
     DrawPlayer(player);
 
     DrawObstacle(obs);
+
 }
 
 int CheckGameOver(Player player, Obstacle obs[])
