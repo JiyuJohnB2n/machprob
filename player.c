@@ -1,14 +1,18 @@
 #include "player.h"
 #include "raylib.h"
+#include "raymath.h"
 
 Texture2D playerText;
 
-void InitPlayer(Player *player, const road lane[], float startY) {
+float bikeAnimSpeed = 8;
+float ScrollX = 0;
 
+void InitPlayer(Player *player, const road lane[], float startY)
+{
     player->currentLane = 1;
 
-    player->bounds.width = 60.0f;
-    player->bounds.height = 70.0f;
+    player->bounds.width = 18.0f;
+    player->bounds.height = 48.0f;
 
     player->bounds.x = lane[player->currentLane].bounds.x
                      + (lane[player->currentLane].bounds.width
@@ -18,34 +22,55 @@ void InitPlayer(Player *player, const road lane[], float startY) {
 
     player->speed = 250.0f;
 
-    playerText = LoadTexture("resources/car1.png");
+    playerText = LoadTexture("resources/bike_spritesheet.png");
 }
 
-void UpdatePlayer(Player *player, const road lane[]) {
-
+void UpdatePlayer(Player *player, const road lane[])
+{
     float dt = GetFrameTime();
 
-   if ((IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A))  && player->currentLane > 0)
+    if ((IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A))
+        && player->currentLane > 0)
+    {
+        player->currentLane--;
+    }
+
+    if ((IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D))
+        && player->currentLane < LANE_COUNT - 1)
+    {
+        player->currentLane++;
+    }
+
+    float targetX = lane[player->currentLane].bounds.x
+                  + (lane[player->currentLane].bounds.width
+                  - player->bounds.width) / 2;
+
+    player->bounds.x = Lerp(player->bounds.x, targetX, 5.0f * dt);
+
+    if (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W))
+        player->bounds.y -= player->speed * dt;
+
+    if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S))
+        player->bounds.y += player->speed * dt;
+
+    ScrollX += bikeAnimSpeed * dt;
+}
+
+void DrawPlayer(Player player)
 {
-    player->currentLane--;
-    player->bounds.x = lane[player->currentLane].bounds.x
-                     + (lane[player->currentLane].bounds.width
-                     - player->bounds.width) / 2;
-}
+    Rectangle source = {
+        (int)ScrollX * 18,
+        0,
+        18,
+        41
+    };
 
-if ((IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D)) && player->currentLane < LANE_COUNT - 1)
-{
-    player->currentLane++;
+    Rectangle destination = {
+        player.bounds.x,
+        player.bounds.y,
+        player.bounds.width,
+        player.bounds.height
+    };
 
-    player->bounds.x = lane[player->currentLane].bounds.x
-                     + (lane[player->currentLane].bounds.width
-                     - player->bounds.width) / 2;
-}
-if (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W)) player->bounds.y -= player->speed*dt;
-if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S)) player->bounds.y += player->speed*dt;
-}
-
-
-void DrawPlayer(Player player) {
-    DrawTexture(playerText,player.bounds.x,player.bounds.y, WHITE);
+    DrawTexturePro(playerText, source, destination, (Vector2){0, 0}, 0, WHITE);
 }

@@ -3,8 +3,9 @@
 
 #include "raylib.h"
 #include "lane.h"
+#include "gameclock.h"
 
-#define MAX_OBSTACLES 5
+#define MAX_OBSTACLES 7
 
 typedef struct {
     int currentLane;

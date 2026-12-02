@@ -1,10 +1,10 @@
 #include "gameclock.h"
 
-float gameTime = 15.0f;
+float gameTime = 60.0f;
 
 void InitClock(void)
 {
-    gameTime = 15.0f;
+    gameTime = 60.0f;
 }
 
 void UpdateClock(void)
@@ -23,5 +23,10 @@ void UpdateClock(void)
 void DrawClock(void)
 {
     DrawText(TextFormat("TIME: %.1f", gameTime),
-             (GetScreenWidth()*3)/4 , 20, 30, BLACK);
+             (GetScreenWidth()*1)/4 , 20, 30, WHITE);
+}
+
+void InitTimeOrb(void)
+{
+
 }

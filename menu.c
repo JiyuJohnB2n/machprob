@@ -44,8 +44,8 @@ void DrawMenu(void)
 
     DrawRectangle(10, 10, width - 20, GetScreenHeight() - 20, GRAY);
 
-    DrawText("Late na naman",
-             (width - MeasureText("Late na naman", 40)) / 2,
+    DrawText("Late na ako!",
+             (width - MeasureText("Late na ako!", 40)) / 2,
              140, 40, WHITE);
 
     DrawRectangleRec(startButton, DARKGRAY);
