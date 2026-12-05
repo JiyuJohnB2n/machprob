@@ -25,7 +25,7 @@ void InitLane(road lanes[])
     }
 
 
-    environment = LoadTexture("resources/road7.png");
+    environment = LoadTexture("resources/road.png");
 }
 
 void DrawLane(road lanes[])
@@ -38,10 +38,10 @@ void DrawLane(road lanes[])
 void DrawEnvironment(void)
 {
     Rectangle source = {
-    0,      // X position inside image
-    scrollY,      // Y position inside image
-    523,    // Crop width
-    700 // Crop height
+    0,
+    scrollY,
+    523,
+    700
 };
     DrawTexturePro(environment, source, destination, (Vector2){0, 0}, 0, WHITE);
 }
@@ -49,6 +49,5 @@ void DrawEnvironment(void)
 void UpdateEnvironment(void)
 {
     scrollY -= scrollSpeed * GetFrameTime();
-  //  while (scrollY % environment.height != 0)
-   //     scrollY = environment.height - GetScreenHeight();
+    scrollSpeed = scrollSpeed + 2*GetFrameTime();
 }

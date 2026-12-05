@@ -32,33 +32,35 @@
 1795788610 c:\users\zarki\onedrive\desktop\machine problem\machine problem\menu.h
 	"gamescreen.h"
 
-1795791399 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\menu.c
+1796194364 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\menu.c
 	"raylib.h"
 	"menu.h"
 
 1795171600 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\lane.h
 	"raylib.h"
 
-1796022925 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\lane.c
+1796194410 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\lane.c
 	"raylib.h"
 	"lane.h"
 
 1796020609 c:\users\zarki\onedrive\desktop\machine problem\machine problem\lane.h
 	"raylib.h"
 
-1796010551 c:\users\zarki\onedrive\desktop\machine problem\machine problem\player.h
+1796195244 c:\users\zarki\onedrive\desktop\machine problem\machine problem\player.h
 	"raylib.h"
 	"lane.h"
 
-1796016288 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\player.c
+1796192166 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\player.c
 	"player.h"
 	"raylib.h"
+	"raymath.h"
 
-1796014575 c:\users\zarki\onedrive\desktop\machine problem\machine problem\obstacle.h
+1796190202 c:\users\zarki\onedrive\desktop\machine problem\machine problem\obstacle.h
 	"raylib.h"
 	"lane.h"
+	"gameclock.h"
 
-1796021338 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\obstacle.c
+1796193923 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\obstacle.c
 	"obstacle.h"
 
 1795833429 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\gamescreen.c
@@ -69,7 +71,7 @@
 
 1795788516 c:\users\zarki\onedrive\desktop\machine problem\machine problem\gamescreen.h
 
-1796020673 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\game.c
+1796190287 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\game.c
 	"raylib.h"
 	"game.h"
 
@@ -84,7 +86,7 @@
 	"player.h"
 	"obstacle.h"
 
-1795840329 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\gameclock.c
+1796025065 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\gameclock.c
 	"gameclock.h"
 
 1795834896 c:\users\zarki\onedrive\desktop\machine problem\machine problem\gameclock.h
@@ -92,62 +94,66 @@
 
 1796010886 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\textures.c
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\game.c
+1796295339 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\game.c
 	"raylib.h"
 	"game.h"
 
-1796046064 c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\game.h
+1796274090 c:\users\acer\downloads\machprob-main (1)\machprob-main\game.h
 	"lane.h"
 	"player.h"
 	"obstacle.h"
 	"gameclock.h"
 
-1796046064 c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\lane.h
+1796274090 c:\users\acer\downloads\machprob-main (1)\machprob-main\lane.h
 	"raylib.h"
 
-1796046064 c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\player.h
-	"raylib.h"
-	"lane.h"
-
-1796046064 c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\obstacle.h
+1796274090 c:\users\acer\downloads\machprob-main (1)\machprob-main\player.h
 	"raylib.h"
 	"lane.h"
 
-1796046064 c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\gameclock.h
+1796294614 c:\users\acer\downloads\machprob-main (1)\machprob-main\obstacle.h
 	"raylib.h"
+	"lane.h"
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\gameclock.c
+1796294662 c:\users\acer\downloads\machprob-main (1)\machprob-main\gameclock.h
+	"raylib.h"
+	"obstacle.h"
+
+1796295028 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\gameclock.c
 	"gameclock.h"
+	"obstacle.h"
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\gamescreen.c
+1796274090 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\gamescreen.c
 	"raylib.h"
 	"gamescreen.h"
 	"menu.h"
 	"game.h"
 
-1796046064 c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\gamescreen.h
+1796274090 c:\users\acer\downloads\machprob-main (1)\machprob-main\gamescreen.h
 
-1796046064 c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\menu.h
+1796274090 c:\users\acer\downloads\machprob-main (1)\machprob-main\menu.h
 	"gamescreen.h"
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\lane.c
+1796274090 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\lane.c
 	"raylib.h"
 	"lane.h"
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\main.c
+1796288638 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\main.c
 	"raylib.h"
 	"gamescreen.h"
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\menu.c
+1796274090 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\menu.c
 	"raylib.h"
 	"menu.h"
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\obstacle.c
+1796290433 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\obstacle.c
 	"obstacle.h"
+	"gameclock.h"
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\player.c
+1796274090 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\player.c
 	"player.h"
 	"raylib.h"
+	"raymath.h"
 
-1796046064 source:c:\theirs\jiyu john\acads\up stuff\1st year\1st sem\cmsc 11 d&e\final project\mp\machprob-main\machprob-main\textures.c
+1796274090 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\textures.c
 

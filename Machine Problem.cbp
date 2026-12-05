@@ -32,6 +32,13 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Linker>
+			<Add library="C:/raylib/w64devkit/lib/libraylib.a" />
+			<Add library="winmm" />
+			<Add library="gdi32" />
+			<Add library="opengl32" />
+			<Add directory="C:/raylib/w64devkit" />
+		</Linker>
 		<Unit filename="1795782464967.png" />
 		<Unit filename="1795782471081.png" />
 		<Unit filename="1795782476745.png" />

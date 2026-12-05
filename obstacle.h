@@ -4,7 +4,8 @@
 #include "raylib.h"
 #include "lane.h"
 
-#define MAX_OBSTACLES 5
+#define MAX_OBSTACLES 8
+
 
 typedef struct {
     int currentLane;
