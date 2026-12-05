@@ -1,0 +1,62 @@
+#include "obstacle.h"
+
+Texture2D obsText[7];
+
+void InitObstacle(Obstacle obs[], const road lanes[])
+{
+    obsText[0] = LoadTexture("resources/car2.png");
+    obsText[1] = LoadTexture("resources/car3.png");
+    obsText[2] = LoadTexture("resources/jeep1.png");
+    obsText[3] = LoadTexture("resources/jeep2.png");
+    obsText[4] = LoadTexture("resources/jeep3.png");
+    obsText[5] = LoadTexture("resources/truck1.png");
+    obsText[6] = LoadTexture("resources/truck2.png");
+
+    for (int i = 0; i < MAX_OBSTACLES; i++)
+    {
+        obs[i].currentLane = GetRandomValue(0, LANE_COUNT - 1);
+        obs[i].vehicletype = GetRandomValue(0, 6);
+
+        obs[i].bounds.width = 60;
+        obs[i].bounds.height = 70;
+
+        obs[i].bounds.x = lanes[obs[i].currentLane].bounds.x
+                        + (lanes[obs[i].currentLane].bounds.width
+                        - obs[i].bounds.width) / 2;
+
+        obs[i].bounds.y = -100 - (i * 180);
+
+        obs[i].speed = 200;
+    }
+}
+
+
+void UpdateObstacle(Obstacle obs[], const road lanes[])
+{
+    float dt = GetFrameTime();
+
+    for (int i = 0; i < MAX_OBSTACLES; i++)
+    {
+        obs[i].bounds.y += obs[i].speed * dt;
+
+        if (obs[i].bounds.y > GetScreenHeight())
+        {
+    obs[i].currentLane = GetRandomValue(0, LANE_COUNT - 1);
+    obs[i].vehicletype = GetRandomValue(0, 6);
+
+    obs[i].bounds.x = lanes[obs[i].currentLane].bounds.x
+                    + (lanes[obs[i].currentLane].bounds.width
+                    - obs[i].bounds.width) / 2;
+
+    obs[i].bounds.y = -150.0f;
+        }
+    }
+}
+
+void DrawObstacle(Obstacle obs[])
+{
+    for (int i = 0; i < MAX_OBSTACLES; i++)
+    {
+        DrawTexture(obsText[obs[i].vehicletype],obs[i].bounds.x,obs[i].bounds.y, WHITE);
+    }
+}

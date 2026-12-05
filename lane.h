@@ -7,10 +7,14 @@
 
 typedef struct {
 Rectangle bounds;
-} lane;
+} road;
 
-void InitLane(lane lanes[]);
-void DrawLane(lane lanes[]);
+extern Texture2D environment;
+
+void InitLane(road lanes[]);
+void DrawLane(road lanes[]);
+void DrawEnvironment(void);
+void UpdateEnvironment(void);
 
 #endif
 
