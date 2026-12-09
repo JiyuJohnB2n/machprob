@@ -10,6 +10,12 @@ void InitGame(road lanes[], Player *player, Obstacle obs[])
     InitObstacle(obs, lanes);
 
     InitClock();
+
+    InitTimeOrb(lanes, obs);
+
+    InitScore();
+
+    InitScoreOrb(lanes, obs);
 }
 
 void UpdateGame(road lanes[], Player *player, Obstacle obs[])
@@ -21,6 +27,12 @@ void UpdateGame(road lanes[], Player *player, Obstacle obs[])
     UpdateClock();
 
     UpdateObstacle(obs, lanes);
+
+    UpdateTimeOrb(lanes, obs);
+
+    UpdateScore();
+
+    UpdateScoreOrb(lanes, obs);
 }
 
 void DrawGame(road lanes[], Player player, Obstacle obs[])
@@ -37,12 +49,27 @@ void DrawGame(road lanes[], Player player, Obstacle obs[])
 
     DrawClock();
 
+    DrawTimeOrb();
+
+    DrawScore();
+
+    DrawScoreOrb();
 }
 
 int CheckGameOver(Player player, Obstacle obs[])
 {
     for (int i = 0; i < MAX_OBSTACLES; i++)
     {
+        if (CheckCollisionRecs(player.bounds, OrbHB)){
+            gameTime += 10.0f;
+            OrbHB.y = -350.0f;
+        }
+
+        if (CheckCollisionRecs(player.bounds, sOrbHB)){
+            score += 100.0f;
+            sOrbHB.y = -350.0f;
+        }
+
         if (CheckCollisionRecs(player.bounds, obs[i].bounds))
         {
             WaitTime(2.0);

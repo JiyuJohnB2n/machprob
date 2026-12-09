@@ -1,6 +1,8 @@
 #include "obstacle.h"
+#include "gameclock.h"
+#include "score.h"
 
-Texture2D obsText[7];
+Texture2D obsText[8];
 
 void InitObstacle(Obstacle obs[], const road lanes[])
 {
@@ -17,6 +19,7 @@ void InitObstacle(Obstacle obs[], const road lanes[])
     {
         obs[i].currentLane = GetRandomValue(0, LANE_COUNT - 1);
         obs[i].vehicletype = GetRandomValue(0, 7);
+
         switch (obs[i].vehicletype) {
             case 0 ... 1 :
                obs[i].bounds.width = 28;
@@ -33,6 +36,7 @@ void InitObstacle(Obstacle obs[], const road lanes[])
             case 7:
                 obs[i].bounds.width = 36;
                 obs[i].bounds.height = 42;
+                break;
         }
         obs[i].bounds.x = lanes[obs[i].currentLane].bounds.x
                         + (lanes[obs[i].currentLane].bounds.width
@@ -58,7 +62,7 @@ void UpdateObstacle(Obstacle obs[], const road lanes[])
                obs[i].bounds.width = 28;
                obs[i].bounds.height = 50;
                break;
-            case 2 ...5:
+            case 2 ... 5:
                obs[i].bounds.width = 30;
                obs[i].bounds.height = 84;
                break;
