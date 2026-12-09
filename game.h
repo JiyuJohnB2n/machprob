@@ -5,6 +5,7 @@
 #include "player.h"
 #include "obstacle.h"
 #include "gameclock.h"
+#include "score.h"
 
 void InitGame(road lanes[], Player *player, Obstacle obs[]);
 void UpdateGame(road lanes[], Player *player, Obstacle obs[]);
