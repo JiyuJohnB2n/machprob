@@ -6,6 +6,7 @@ typedef struct {
     int score;
 } PlayerScore;
 extern PlayerScore topScores[5];
+void InitMenu(void);
 void UpdateMenu(GameScreen *currentScreen);
 void DrawMenu(void);
 void ShowScores(void);
