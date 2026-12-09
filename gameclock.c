@@ -4,6 +4,7 @@
 
 float gameTime = 60.0f;
 
+
 void InitClock(void)
 {
     gameTime = 60.0f;
@@ -23,7 +24,7 @@ void UpdateClock(void)
 }
 void DrawClock(void)
 {
-    DrawText(TextFormat("TIME: %.1f", gameTime), (177-MeasureText("TIME: %1.f",20)) /2 + 523, 20, 20, WHITE);
+    DrawText(TextFormat("TIME: %.1f", gameTime), (523-MeasureText("TIME: %1.f",20)) /2 , 20, 20, WHITE);
 }
 
 Texture2D timeOrb;

@@ -3,6 +3,8 @@
 
 #include "raylib.h"
 #include "obstacle.h"
+#include "player.h"
+#include "gamescreen.h"
 
 extern float gameTime;
 

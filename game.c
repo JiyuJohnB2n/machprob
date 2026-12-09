@@ -1,7 +1,7 @@
 #include "raylib.h"
 #include "game.h"
 
-Texture2D scoreboard;
+Texture2D scoreboard,valbox;
 
 void InitGame(road lanes[], Player *player, Obstacle obs[])
 {
@@ -78,13 +78,18 @@ int CheckGameOver(Player player, Obstacle obs[])
 
 void InitScoreboard(void)
 {
+    valbox.width = 149;
+    valbox.height = 40;
+
     scoreboard.width = 177;
     scoreboard.height = 700;
 
+    valbox = LoadTexture("resources/value_box.png");
     scoreboard = LoadTexture("resources/scoreboard.png");
 }
 
 void DrawScoreboard()
 {
     DrawTexture(scoreboard, 523, 0, WHITE);
+    DrawTexture(valbox, 537, 40, WHITE);
 }
