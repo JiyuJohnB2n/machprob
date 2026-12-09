@@ -3,7 +3,7 @@
 
 int main(void)
 {
-    InitWindow(700, 700, "Late Na Naman");
+    InitWindow(700, 700, "Late Na Ako");
     SetTargetFPS(60);
 
     GameScreen currentScreen = MENU;

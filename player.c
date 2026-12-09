@@ -51,7 +51,7 @@ void UpdatePlayer(Player *player, const road lane[])
         player->bounds.y -= player->speed * dt;
 
     if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S))
-        player->bounds.y += player->speed * dt + 5;
+        player->bounds.y += player->speed * dt;
 
     ScrollX += bikeAnimSpeed * dt;
 }

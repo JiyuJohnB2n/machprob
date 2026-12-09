@@ -3,9 +3,9 @@
 
 #include "raylib.h"
 #include "lane.h"
-#include "gameclock.h"
 
-#define MAX_OBSTACLES 7
+#define MAX_OBSTACLES 8
+
 
 typedef struct {
     int currentLane;
@@ -15,13 +15,12 @@ typedef struct {
     int vehicletype;
 } Obstacle;
 
-extern Texture2D obsText[8];
+extern Texture2D obsText[7];
 
 
 
 void InitObstacle(Obstacle obs[], const road lanes[]);
 void UpdateObstacle(Obstacle obs[], const road lanes[]);
 void DrawObstacle(Obstacle obs[]);
-bool CheckCollision(Obstacle obs[]);
 
 #endif

@@ -5,6 +5,7 @@
 		<Option title="Machine Problem" />
 		<Option pch_mode="2" />
 		<Option compiler="gcc" />
+		<Option virtualFolders="resources/" />
 		<Build>
 			<Target title="Debug">
 				<Option output="bin/Debug/Machine Problem" prefix_auto="1" extension_auto="1" />
@@ -31,6 +32,13 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Linker>
+			<Add library="raylib" />
+			<Add library="winmm" />
+			<Add library="gdi32" />
+			<Add library="opengl32" />
+			<Add directory="C:/raylib/w64devkit" />
+		</Linker>
 		<Unit filename="1795782464967.png" />
 		<Unit filename="1795782471081.png" />
 		<Unit filename="1795782476745.png" />
