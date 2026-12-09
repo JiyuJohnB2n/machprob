@@ -2,6 +2,7 @@
 #include "raymath.h"
 #include "menu.h"
 #include "score.h"
+
 PlayerScore topScores[5] = {
     {"Player 1", 0},
     {"Player 2", 0},
@@ -10,23 +11,33 @@ PlayerScore topScores[5] = {
     {"Player 5", 0},
 };
 
-Texture2D menu;
+Texture2D menu = {0};
+static int selectedIndex = 0;
+static float selectorY = 415.0f;
 
 void InitMenu(void)
 {
-    menu.width = 700;
-    menu.height = 700;
-    menu = LoadTexture("resources/menu.png");
+    if (menu.id == 0)
+    {
+        menu = LoadTexture("resources/menu.png");
+    }
+}
+
+void UnloadMenu(void)
+{
+    if (menu.id != 0)
+    {
+        UnloadTexture(menu);
+        menu = (Texture2D){0};
+    }
 }
 
 void UpdateMenu(GameScreen *currentScreen)
 {
-
-    static int selectedIndex = 0;
     int width = GetScreenWidth();
-    Rectangle startButton = {(width - 180) / 2, 400, 180, 32};
-    Rectangle scoreButton = {(width - 180) / 2, 440, 180, 32};
-    Rectangle exitButton = {(width - 180) / 2, 480, 180, 32};
+    Rectangle startButton = {(width - 180) / 2, 415, 180, 32};
+    Rectangle scoreButton = {(width - 180) / 2, 445, 180, 32};
+    Rectangle exitButton  = {(width - 180) / 2, 475, 180, 32};
     Vector2 mouse = GetMousePosition();
 
     if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W))
@@ -73,57 +84,35 @@ void UpdateMenu(GameScreen *currentScreen)
         }
     }
 }
+
 void DrawMenu(void)
 {
-    static float scrollY = 385.0f;
-    static int activeItem = 0;
     int width = GetScreenWidth();
-    Rectangle startButton = {(width - 180) / 2, 400, 180, 32};
-    Rectangle scoreButton = {(width - 180) / 2, 440, 180, 32};
-    Rectangle exitButton = {(width - 180) / 2, 480, 180, 32};
-    Vector2 mouse = GetMousePosition();
     float dt = GetFrameTime();
 
-    DrawTexture(menu, 0, 0, WHITE);
-
-    if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W))
+    if (menu.id != 0)
     {
-        activeItem = (activeItem + 2) % 3;
-    }
-    if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S))
-    {
-        activeItem = (activeItem + 1) % 3;
-    }
-    if (CheckCollisionPointRec(mouse, startButton))
-    {
-        activeItem = 0;
-    }
-    else if (CheckCollisionPointRec(mouse, scoreButton))
-    {
-        activeItem = 1;
-    }
-    else if (CheckCollisionPointRec(mouse, exitButton))
-    {
-        activeItem = 2;
+        DrawTexture(menu, 0, 0, WHITE);
     }
 
-    float targetY = 415.f + (activeItem * 30.0f);
-    scrollY = Lerp(scrollY, targetY, 14.0f * dt);
+    float targetY = 415.0f + (selectedIndex * 30.0f);
+    selectorY = Lerp(selectorY, targetY, 14.0f * dt);
 
-    Rectangle selectorBar = {(width - 196) / 2, scrollY, 196, 32};
+    Rectangle selectorBar = {(width - 196) / 2, selectorY, 196, 32};
     DrawRectangleRec(selectorBar, ColorAlpha(BLACK, 0.78f));
     DrawRectangleLinesEx(selectorBar, 2.0f, YELLOW);
 
     DrawText("START",
              (width - MeasureText("START", 22)) / 2,
-             420, 22, (activeItem == 0) ? YELLOW : WHITE);
+             420, 22, (selectedIndex == 0) ? YELLOW : WHITE);
     DrawText("SCORES",
              (width - MeasureText("SCORES", 22)) / 2,
-             450, 22, (activeItem == 1) ? YELLOW : WHITE);
+             450, 22, (selectedIndex == 1) ? YELLOW : WHITE);
     DrawText("EXIT",
              (width - MeasureText("EXIT", 22)) / 2,
-             480, 22, (activeItem == 2) ? YELLOW : WHITE);
+             480, 22, (selectedIndex == 2) ? YELLOW : WHITE);
 }
+
 void ShowScores(void)
 {
     int width = GetScreenWidth();
@@ -146,26 +135,74 @@ void ShowScores(void)
                  width - 150, 200 + (i * 50), 25, textColor);
     }
 }
+
 void GameOver(void)
 {
+    static int selectedIndex = 0;
+    static float selectorY = 415.0f;
+    static int initialized = 0;
+
     int width = GetScreenWidth();
-    int height = GetScreenHeight();
-    const char *scoreText = TextFormat("Score: %d", (int)score);
-    Rectangle retryButton = {(width - 240) / 2, height / 2 + 75, 240, 50};
-    Rectangle menuButton = {(width - 240) / 2, height / 2 + 140, 240, 50};
-    DrawRectangle(10, 10, width - 20, height - 20, GRAY);
-    DrawText("GAME OVER",
-             (width - MeasureText("GAME OVER", 50)) / 2,
-             height / 2 - 90, 50, WHITE);
+    float dt = GetFrameTime();
+
+    Rectangle retryButton = {(width - 220) / 2, 415, 220, 32};
+    Rectangle menuButton  = {(width - 220) / 2, 445, 220, 32};
+    Vector2 mouse = GetMousePosition();
+
+    if (!initialized)
+    {
+        selectedIndex = 0;
+        selectorY = 415.0f;
+        initialized = 1;
+    }
+
+    if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W))
+    {
+        selectedIndex = (selectedIndex + 1) % 2;
+    }
+    if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S))
+    {
+        selectedIndex = (selectedIndex + 1) % 2;
+    }
+
+    if (CheckCollisionPointRec(mouse, retryButton))
+    {
+        selectedIndex = 0;
+    }
+    else if (CheckCollisionPointRec(mouse, menuButton))
+    {
+        selectedIndex = 1;
+    }
+
+    if (menu.id != 0)
+    {
+        DrawTexture(menu, 0, 0, WHITE);
+    }
+
+    /* Dim overlay over the menu art so Game Over text stays readable */
+    DrawRectangle(0, 0, width, GetScreenHeight(), ColorAlpha(BLACK, 0.45f));
+
+    const char *titleText = "GAME OVER";
+    const char *scoreText = TextFormat("SCORE: %d", (int)score);
+
+    DrawText(titleText,
+             (width - MeasureText(titleText, 44)) / 2,
+             260, 44, YELLOW);
     DrawText(scoreText,
-             (width - MeasureText(scoreText, 30)) / 2,
-             height / 2 - 20, 30, WHITE);
-    DrawRectangleRec(retryButton, DARKGRAY);
-    DrawText("TRY AGAIN (R)",
-             (width - MeasureText("TRY AGAIN (R)", 22)) / 2,
-             height / 2 + 89, 22, WHITE);
-    DrawRectangleRec(menuButton, DARKGRAY);
-    DrawText("MAIN MENU (ENTER)",
-             (width - MeasureText("MAIN MENU (ENTER)", 22)) / 2,
-             height / 2 + 154, 22, WHITE);
+             (width - MeasureText(scoreText, 24)) / 2,
+             325, 24, WHITE);
+
+    float targetY = 415.0f + (selectedIndex * 30.0f);
+    selectorY = Lerp(selectorY, targetY, 14.0f * dt);
+
+    Rectangle selectorBar = {(width - 236) / 2, selectorY, 236, 32};
+    DrawRectangleRec(selectorBar, ColorAlpha(BLACK, 0.78f));
+    DrawRectangleLinesEx(selectorBar, 2.0f, YELLOW);
+
+    DrawText("TRY AGAIN",
+             (width - MeasureText("TRY AGAIN", 22)) / 2,
+             420, 22, (selectedIndex == 0) ? YELLOW : WHITE);
+    DrawText("MAIN MENU",
+             (width - MeasureText("MAIN MENU", 22)) / 2,
+             450, 22, (selectedIndex == 1) ? YELLOW : WHITE);
 }

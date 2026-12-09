@@ -2,13 +2,14 @@
 #include "gamescreen.h"
 #include "menu.h"
 #include "game.h"
+
 road lanes[LANE_COUNT];
 Player player;
 Obstacle obs[MAX_OBSTACLES];
 int gameInitialized = 0;
+
 void UpdateScreen(GameScreen *currentScreen)
 {
-    InitMenu();
     switch (*currentScreen)
     {
         case MENU:
@@ -50,29 +51,53 @@ void UpdateScreen(GameScreen *currentScreen)
                 }
             }
             break;
-        case GAMEOVER:
+case GAMEOVER:
             {
+                static int gameOverSelection = 0;
                 int width = GetScreenWidth();
-                int height = GetScreenHeight();
-                Rectangle retryButton = {(width - 240) / 2, height / 2 + 75, 240, 50};
-                Rectangle menuButton = {(width - 240) / 2, height / 2 + 140, 240, 50};
+                Rectangle retryButton = {(width - 220) / 2, 415, 220, 32};
+                Rectangle menuButton  = {(width - 220) / 2, 445, 220, 32};
                 Vector2 mouse = GetMousePosition();
-                if (IsKeyPressed(KEY_R) ||
-                    (CheckCollisionPointRec(mouse, retryButton) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)))
+
+                if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W) ||
+                    IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S))
+                {
+                    gameOverSelection = (gameOverSelection + 1) % 2;
+                }
+
+                if (CheckCollisionPointRec(mouse, retryButton))
+                {
+                    gameOverSelection = 0;
+                }
+                else if (CheckCollisionPointRec(mouse, menuButton))
+                {
+                    gameOverSelection = 1;
+                }
+
+                int clickedRetry = IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+                                   CheckCollisionPointRec(mouse, retryButton);
+                int clickedMenu  = IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+                                   CheckCollisionPointRec(mouse, menuButton);
+
+                if (IsKeyPressed(KEY_R) || clickedRetry ||
+                    ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) && gameOverSelection == 0))
                 {
                     gameInitialized = 0;
+                    gameOverSelection = 0;
                     *currentScreen = GAMEPLAY;
                 }
-                else if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_M) ||
-                         (CheckCollisionPointRec(mouse, menuButton) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)))
+                else if (IsKeyPressed(KEY_M) || clickedMenu ||
+                         ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) && gameOverSelection == 1))
                 {
                     gameInitialized = 0;
+                    gameOverSelection = 0;
                     *currentScreen = MENU;
                 }
             }
             break;
     }
 }
+
 void DrawScreen(GameScreen *currentScreen)
 {
     ClearBackground(BLACK);

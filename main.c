@@ -6,10 +6,15 @@
 #include "obstacle.h"
 #include "player.h"
 #include "score.h"
+#include "menu.h"
+
 int main(void)
 {
     InitWindow(700, 700, "Late Na Ako");
     SetTargetFPS(60);
+
+    InitMenu();
+
     GameScreen currentScreen = MENU;
     while (!WindowShouldClose())
     {
@@ -18,16 +23,9 @@ int main(void)
         DrawScreen(&currentScreen);
         EndDrawing();
     }
-    UnloadTexture(scoreboard);
-    UnloadTexture(valbox);
-    UnloadTexture(timeOrb);
-    UnloadTexture(environment);
-    for (int i = 0; i < 8; i++)
-    {
-        UnloadTexture(obsText[i]);
-    }
-    UnloadTexture(playerText);
-    UnloadTexture(ScoreOrb);
+
+    UnloadMenu();
+    UnloadGameTextures();
     CloseWindow();
     return 0;
 }
