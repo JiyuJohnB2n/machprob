@@ -54,7 +54,6 @@ void DrawGame(road lanes[], Player player, Obstacle obs[])
     DrawScore();
 
     DrawScoreOrb();
-
 }
 
 int CheckGameOver(Player player, Obstacle obs[])
@@ -62,25 +61,25 @@ int CheckGameOver(Player player, Obstacle obs[])
     for (int i = 0; i < MAX_OBSTACLES; i++)
     {
         if (CheckCollisionRecs(player.bounds, OrbHB)){
-        gameTime += 10.0f;
-        OrbHB.y = -350.0f;
+            gameTime += 10.0f;
+            OrbHB.y = -350.0f;
         }
 
-         if (CheckCollisionRecs(player.bounds, sOrbHB)){
-        score += 100.0f;
-        sOrbHB.y = -350.0f;
+        if (CheckCollisionRecs(player.bounds, sOrbHB)){
+            score += 100.0f;
+            sOrbHB.y = -350.0f;
         }
 
         if (CheckCollisionRecs(player.bounds, obs[i].bounds))
         {
-            WaitTime(1.0);
+            WaitTime(2.0);
             return 1;
         }
     }
 
     if (gameTime == 0)
     {
-        WaitTime(1.0);
+        WaitTime(2.0);
         return 1;
     }
 

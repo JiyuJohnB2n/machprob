@@ -2,7 +2,7 @@
 #include "gameclock.h"
 #include "score.h"
 
-Texture2D obsText[7];
+Texture2D obsText[8];
 
 void InitObstacle(Obstacle obs[], const road lanes[])
 {
@@ -94,5 +94,3 @@ void DrawObstacle(Obstacle obs[])
         // DrawRectangleRec(obs[i].bounds, RED);
     }
 }
-
-
