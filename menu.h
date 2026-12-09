@@ -1,11 +1,13 @@
 #ifndef MENU_H
 #define MENU_H
-
-#include"gamescreen.h"
-
+#include "gamescreen.h"
+typedef struct {
+    char name[20];
+    int score;
+} PlayerScore;
+extern PlayerScore topScores[5];
 void UpdateMenu(GameScreen *currentScreen);
 void DrawMenu(void);
 void ShowScores(void);
 void GameOver(void);
-
 #endif

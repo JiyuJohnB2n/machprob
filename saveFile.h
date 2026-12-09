@@ -1,6 +1,3 @@
 #ifndef SAVEFILE_H
-#DEFINE SAVEFILE_H
-
-
-
+#define SAVEFILE_H
 #endif

@@ -15,7 +15,7 @@ void UpdateScore(void)
 }
 void DrawScore(void)
 {
-    DrawText(TextFormat("Score: %d", (int)score),540 , 30, 30, WHITE);
+    DrawText(TextFormat("%d", (int)score), 545, 58, 20, WHITE);
 }
 
 Texture2D ScoreOrb;

@@ -25,14 +25,20 @@
 
 1795167075 source:c:\users\zarki\onedrive\desktop\machine problem\game.c
 
-1796799273 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\main.c
+1796830037 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\main.c
 	"raylib.h"
 	"gamescreen.h"
+	"game.h"
+	"gameclock.h"
+	"lane.h"
+	"obstacle.h"
+	"player.h"
+	"score.h"
 
-1795788610 c:\users\zarki\onedrive\desktop\machine problem\machine problem\menu.h
+1796830037 c:\users\zarki\onedrive\desktop\machine problem\machine problem\menu.h
 	"gamescreen.h"
 
-1796194364 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\menu.c
+1796830037 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\menu.c
 	"raylib.h"
 	"menu.h"
 
@@ -50,18 +56,17 @@
 	"raylib.h"
 	"lane.h"
 
-1796799640 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\player.c
+1796829937 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\player.c
 	"player.h"
 	"raylib.h"
 	"raymath.h"
 
-1796796349 c:\users\zarki\onedrive\desktop\machine problem\machine problem\obstacle.h
+1796829893 c:\users\zarki\onedrive\desktop\machine problem\machine problem\obstacle.h
 	"raylib.h"
 	"lane.h"
 
-1796796349 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\obstacle.c
+1796830510 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\obstacle.c
 	"obstacle.h"
-	"gameclock.h"
 
 1795833429 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\gamescreen.c
 	"raylib.h"
@@ -71,26 +76,30 @@
 
 1795788516 c:\users\zarki\onedrive\desktop\machine problem\machine problem\gamescreen.h
 
-1796796682 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\game.c
+1796830362 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\game.c
 	"raylib.h"
 	"game.h"
+	"gameclock.h"
 
-1796796349 c:\users\zarki\onedrive\desktop\machine problem\machine problem\game.h
+1796830121 c:\users\zarki\onedrive\desktop\machine problem\machine problem\game.h
+	"raylib.h"
 	"lane.h"
 	"player.h"
 	"obstacle.h"
 	"gameclock.h"
+	"score.h"
 
 1795790985 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\game.h
 	"lane.h"
 	"player.h"
 	"obstacle.h"
 
-1796799534 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\gameclock.c
+1796830690 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\gameclock.c
+	"raylib.h"
 	"gameclock.h"
 	"obstacle.h"
 
-1796800148 c:\users\zarki\onedrive\desktop\machine problem\machine problem\gameclock.h
+1796830297 c:\users\zarki\onedrive\desktop\machine problem\machine problem\gameclock.h
 	"raylib.h"
 	"obstacle.h"
 	"player.h"
@@ -160,4 +169,15 @@
 	"raymath.h"
 
 1796274090 source:c:\users\acer\downloads\machprob-main (1)\machprob-main\textures.c
+
+1796823691 c:\users\zarki\onedrive\desktop\machine problem\machine problem\score.h
+	"raylib.h"
+	"obstacle.h"
+
+1796830037 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\score.c
+	"score.h"
+	"obstacle.h"
+
+1796829893 source:c:\users\zarki\onedrive\desktop\machine problem\machine problem\savefile.c
+	<stdio.h>
 
