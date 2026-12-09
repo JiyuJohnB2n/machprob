@@ -15,12 +15,13 @@ typedef struct {
     int vehicletype;
 } Obstacle;
 
-extern Texture2D obsText[7];
+extern Texture2D obsText[8];
 
 
 
 void InitObstacle(Obstacle obs[], const road lanes[]);
 void UpdateObstacle(Obstacle obs[], const road lanes[]);
 void DrawObstacle(Obstacle obs[]);
+bool CheckCollision(Obstacle obs[]);
 
 #endif

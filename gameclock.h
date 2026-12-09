@@ -12,5 +12,9 @@ void UpdateClock(void);
 void InitTimeOrb(void);
 void DrawTimeOrb(void);
 void UpdateTimeOrb(void);
+=======
+void UpdateTimeOrb(const road lanes[], const Obstacle obs[]);
+bool CheckCollisionOrb(Rectangle orb, Obstacle obs[]);
+>>>>>>> Stashed changes
 
 #endif

@@ -58,3 +58,23 @@ int CheckGameOver(Player player, Obstacle obs[])
 
     return 0;
 }
+}
+
+void InitScoreboard(void)
+{
+    valbox.width = 149;
+    valbox.height = 40;
+
+    scoreboard.width = 177;
+    scoreboard.height = 700;
+
+    valbox = LoadTexture("resources/value_box.png");
+    scoreboard = LoadTexture("resources/scoreboard.png");
+}
+
+void DrawScoreboard()
+{
+    DrawTexture(scoreboard, 523, 0, WHITE);
+    DrawText("SCORE",(149 - MeasureText("SCORE", 25)) / 2 + 537, 20, 25, WHITE);
+    DrawTexture(valbox, 537, 50, WHITE);
+}
