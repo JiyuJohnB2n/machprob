@@ -11,6 +11,7 @@ void UpdateClock(void);
 
 void InitTimeOrb(void);
 void DrawTimeOrb(void);
+<<<<<<< Updated upstream
 void UpdateTimeOrb(void);
 =======
 void UpdateTimeOrb(const road lanes[], const Obstacle obs[]);
