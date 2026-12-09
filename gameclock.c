@@ -19,6 +19,7 @@ void UpdateClock(void)
         gameTime = 0;
     }
 }
+<<<<<<< Updated upstream
 
 void DrawClock(void)
 {
@@ -29,4 +30,9 @@ void DrawClock(void)
 void InitTimeOrb(void)
 {
 
+=======
+void DrawClock(void)
+{
+    DrawText(TextFormat("TIME\n %.1f", gameTime), (177-MeasureText("TIME\n %1.f",20)) /2 + 523, 20, 20, WHITE);
+>>>>>>> Stashed changes
 }
