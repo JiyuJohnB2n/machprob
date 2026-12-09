@@ -1,6 +1,7 @@
 #include "gameclock.h"
 #include "obstacle.h"
 
+
 float gameTime = 60.0f;
 
 void InitClock(void)
@@ -22,8 +23,7 @@ void UpdateClock(void)
 }
 void DrawClock(void)
 {
-    DrawText(TextFormat("TIME: %.1f", gameTime),
-             (GetScreenWidth()*1)/4 , 20, 30, WHITE);
+    DrawText(TextFormat("TIME: %.1f", gameTime), (177-MeasureText("TIME: %1.f",20)) /2 + 523, 20, 20, WHITE);
 }
 
 Texture2D timeOrb;
@@ -44,26 +44,12 @@ void orbSpawn(const road lane[], const Obstacle obs[], float startY){
     int spawncheck = 0;
     while (spawncheck < 20)
     {
-        int overlaps = 0;
-
-        for (int i = 0; i < MAX_OBSTACLES; i++)
-        {
-            if (CheckCollisionRecs(OrbHB, obs[i].bounds))
-            {
-                overlaps = 1;
-                break;
-            }
-        }
-
-        if (!overlaps)
-        {
-            break;
-        }
-
         orbLane = GetRandomValue(0, LANE_COUNT - 1);
         OrbHB.x = lane[orbLane].bounds.x + (lane[orbLane].bounds.width - OrbHB.width) / 2;
         OrbHB.y -= 120.0f;
         spawncheck++;
+
+        if (CheckCollisionRecs(OrbHB, obs->bounds)) orbLane++;
     }
 }
 

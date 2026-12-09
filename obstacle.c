@@ -54,6 +54,7 @@ void UpdateObstacle(Obstacle obs[], const road lanes[])
 
     for (int i = 0; i < MAX_OBSTACLES; i++)
     {
+
         obs[i].bounds.y += obs[i].speed * dt;
 
          switch (obs[i].vehicletype) {
@@ -82,6 +83,7 @@ void UpdateObstacle(Obstacle obs[], const road lanes[])
 
     obs[i].bounds.y = -200.0f;
         }
+
     }
 }
 

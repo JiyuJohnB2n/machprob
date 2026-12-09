@@ -33,7 +33,7 @@
 			<Add option="-Wall" />
 		</Compiler>
 		<Linker>
-			<Add library="C:/raylib/w64devkit/lib/libraylib.a" />
+			<Add library="raylib" />
 			<Add library="winmm" />
 			<Add library="gdi32" />
 			<Add library="opengl32" />
